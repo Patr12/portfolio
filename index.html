@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrice S Mgala | Backend, Mobile & Linux Developer - Moshi, Tanzania</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            border-radius: 10px;
+        }
+
+        .navbar {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(10, 10, 10, 0.98);
+        }
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nav-link {
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s;
+            color: #e5e7eb !important;
+        }
+        .nav-link:hover {
+            color: #3b82f6 !important;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(59,130,246,0.3), transparent);
+            top: -200px;
+            right: -200px;
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139,92,246,0.15), transparent);
+            bottom: -300px;
+            left: -300px;
+            border-radius: 50%;
+        }
+        .badge-dev {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        .highlight {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #3b82f6;
+        }
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #1e293b;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        .skill-card {
+            background: #111827;
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid #1f2937;
+            height: 100%;
+        }
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 30px rgba(59,130,246,0.2);
+        }
+        .skill-card i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* New category section */
+        .skill-category {
+            margin-bottom: 2rem;
+        }
+        .skill-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #3b82f6;
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+        }
+
+        .project-card {
+            background: #111827;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid #1f2937;
+            height: 100%;
+            position: relative;
+        }
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: #3b82f6;
+            box-shadow: 0 20px 40px rgba(59,130,246,0.2);
+        }
+        .project-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: #3b82f6;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            z-index: 10;
+        }
+        .project-badge.mobile {
+            background: #8b5cf6;
+        }
+        .project-badge.web {
+            background: #06b6d4;
+        }
+        .project-img {
+            height: 200px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .project-img i {
+            font-size: 4rem;
+            color: #3b82f6;
+        }
+        .project-body {
+            padding: 1.5rem;
+        }
+        .tech-stack span {
+            display: inline-block;
+            background: #1f2937;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            color: #9ca3af;
+        }
+        .project-links a {
+            color: #9ca3af;
+            margin-right: 1rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+        .project-links a:hover {
+            color: #3b82f6;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #0f172a, #020617);
+            padding: 4rem 2rem;
+            border-radius: 30px;
+            margin: 4rem 0;
+            text-align: center;
+        }
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: #1e293b;
+            border-radius: 50%;
+            margin: 0 0.5rem;
+            transition: all 0.3s;
+            color: white;
+            font-size: 1.5rem;
+        }
+        .social-icon:hover {
+            background: #3b82f6;
+            transform: translateY(-5px);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-gradient:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(59,130,246,0.4);
+            color: white;
+        }
+
+        .footer {
+            background: #050505;
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 1px solid #1f2937;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.8rem; }
+            .stats { flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">Patrice S Mgala<span style="color:#3b82f6;">.dev</span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon bg-light"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7" data-aos="fade-right">
+                <div class="badge-dev">
+                    <i class="fas fa-code"></i> Backend, Mobile & Linux Developer
+                </div>
+                <h1>Hi, I'm <span class="highlight">Patrice S Mgala</span><br>Software Engineer</h1>
+                <p class="text-muted">I build production-ready backend systems with Django REST, cross-platform mobile apps with Flutter, and Linux-based solutions. Delivering digital solutions from Moshi, Tanzania.</p>
+                <div class="location-badge">
+                    <i class="fas fa-map-marker-alt" style="color: #3b82f6;"></i> Moshi, Kilimanjaro, Tanzania
+                    <i class="fab fa-linux ms-2" style="color: #f0c674;"></i>
+                    <i class="fab fa-android ms-1" style="color: #3ddc84;"></i>
+                </div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">6+</div>
+                        <div class="small text-muted">Live Projects</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4</div>
+                        <div class="small text-muted">Mobile Apps</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3+</div>
+                        <div class="small text-muted">Years Experience</div>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="#projects" class="btn btn-gradient">View Projects</a>
+                    <a href="#contact" class="btn btn-outline-light ms-2">Contact Me</a>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center" data-aos="fade-left">
+                <div style="width: 300px; height: 300px; margin: 0 auto; background: linear-gradient(135deg, #1e293b, #0f172a); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid #3b82f6; box-shadow: 0 0 50px rgba(59,130,246,0.3);">
+                    <i class="fas fa-code" style="font-size: 100px; color: #3b82f6;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section - Updated with Linux and Mobile Computing -->
+<section id="skills" class="container py-5">
+    <h2 class="section-title" data-aos="fade-up">Technical Expertise</h2>
+    
+    <!-- Backend Skills -->
+    <div class="skill-category" data-aos="fade-up">
+        <h3><i class="fas fa-server me-2"></i> Backend Development</h3>
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fab fa-python"></i>
+                    <h5>Python & Django</h5>
+                    <p class="small text-muted">Django REST Framework, APIs</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fas fa-database"></i>
+                    <h5>PostgreSQL/MySQL</h5>
+                    <p class="small text-muted">Database Design & Optimization</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fas fa-bolt"></i>
+                    <h5>Redis & Celery</h5>
+                    <p class="small text-muted">Caching & Task Queues</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fas fa-plug"></i>
+                    <h5>RESTful APIs</h5>
+                    <p class="small text-muted">API Design & Integration</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Development Skills -->
+    <div class="skill-category" data-aos="fade-up" data-aos-delay="100">
+        <h3><i class="fas fa-mobile-alt me-2"></i> Mobile Computing Development</h3>
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fab fa-android"></i>
+                    <h5>Flutter & Dart</h5>
+                    <p class="small text-muted">Cross-platform (iOS & Android)</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fas fa-fire"></i>
+                    <h5>Firebase</h5>
+                    <p class="small text-muted">Auth, Notifications, Firestore</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fas fa-qrcode"></i>
+                    <h5>QR & Barcode</h5>
+                    <p class="small text-muted">Scanner & Generator Integration</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h5>Maps & Location</h5>
+                    <p class="small text-muted">Leaflet, Google Maps, Geolocation</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Linux & System Administration Skills -->
+    <div class="skill-category" data-aos="fade-up" data-aos-delay="200">
+        <h3><i class="fab fa-linux me-2"></i> Linux & System Administration</h3>
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fab fa-ubuntu"></i>
+                    <h5>Ubuntu/Debian</h5>
+                    <p class="small text-muted">Server Setup & Maintenance</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fas fa-terminal"></i>
+                    <h5>Bash Scripting</h5>
+                    <p class="small text-muted">Automation & Cron Jobs</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fas fa-network-wired"></i>
+                    <h5>Nginx & Gunicorn</h5>
+                    <p class="small text-muted">Web Server Configuration</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fas fa-cloud"></i>
+                    <h5>Deployment & Hosting</h5>
+                    <p class="small text-muted">DigitalOcean, AWS, VPS</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DevOps & Tools -->
+    <div class="skill-category" data-aos="fade-up" data-aos-delay="300">
+        <h3><i class="fas fa-tools me-2"></i> DevOps & Development Tools</h3>
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fab fa-git-alt"></i>
+                    <h5>Git & GitHub</h5>
+                    <p class="small text-muted">Version Control, CI/CD</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fas fa-box"></i>
+                    <h5>Docker</h5>
+                    <p class="small text-muted">Containerization</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fas fa-code-branch"></i>
+                    <h5>VS Code & Vim</h5>
+                    <p class="small text-muted">Code Editors</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="skill-card">
+                    <i class="fas fa-shield-alt"></i>
+                    <h5>SSL & Security</h5>
+                    <p class="small text-muted">Let's Encrypt, Firewalls</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="container py-5">
+    <h2 class="section-title" data-aos="fade-up">Live Projects</h2>
+    <div class="row g-4">
+        
+        <!-- SokoFlow -->
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="project-card">
+                <div class="project-badge">⭐ Flagship</div>
+                <div class="project-img">
+                    <i class="fas fa-store"></i>
+                </div>
+                <div class="project-body">
+                    <h4>SokoFlow Marketplace</h4>
+                    <p class="small text-muted">sokoflow.co.tz</p>
+                    <p>Complete marketplace ecosystem connecting vendors, shop owners, and customers. Features order management, vendor dashboard, real-time notifications, and M-Pesa payment integration.</p>
+                    <div class="tech-stack">
+                        <span>Django REST</span>
+                        <span>Flutter</span>
+                        <span>PostgreSQL</span>
+                        <span>WebSockets</span>
+                        <span>M-Pesa API</span>
+                    </div>
+                    <div class="project-links mt-3">
+                        <a href="https://sokoflow.co.tz" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        <a href="https://github.com/Patr12/sokoflow" target="_blank"><i class="fab fa-github"></i> Source</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rauforestvilla -->
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="project-card">
+                <div class="project-badge mobile">📱 Mobile + Web</div>
+                <div class="project-img">
+                    <i class="fas fa-hotel"></i>
+                </div>
+                <div class="project-body">
+                    <h4>Rauforestvilla</h4>
+                    <p class="small text-muted">rauforestvilla.co.tz</p>
+                    <p>Tourism & hospitality platform for booking rooms, tours, and locations across Tanzania. Includes room management, booking calendar, and payment processing.</p>
+                    <div class="tech-stack">
+                        <span>Django</span>
+                        <span>Flutter</span>
+                        <span>PostgreSQL</span>
+                        <span>Leaflet Maps</span>
+                    </div>
+                    <div class="project-links mt-3">
+                        <a href="https://rauforestvilla.co.tz" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        <a href="https://github.com/Patr12/rauforestvilla" target="_blank"><i class="fab fa-github"></i> Source</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Titumicrofinance -->
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="project-card">
+                <div class="project-badge web">💰 Fintech</div>
+                <div class="project-img">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <div class="project-body">
+                    <h4>Titumicrofinance</h4>
+                    <p class="small text-muted">titumicrofinance.co.tz</p>
+                    <p>Microfinance system for university students and entrepreneurs. Features loan application, credit scoring, repayment tracking, and automated disbursement.</p>
+                    <div class="tech-stack">
+                        <span>Django REST</span>
+                        <span>PostgreSQL</span>
+                        <span>Redis</span>
+                        <span>Celery</span>
+                    </div>
+                    <div class="project-links mt-3">
+                        <a href="https://titumicrofinance.co.tz" target="_blank"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                        <a href="https://github.com/Patr12/titumicrofinance" target="_blank"><i class="fab fa-github"></i> Source</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Radio Kilimanjaro Revival FM -->
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
+            <div class="project-card">
+                <div class="project-badge mobile">📻 Play Store</div>
+                <div class="project-img">
+                    <i class="fas fa-broadcast-tower"></i>
+                </div>
+                <div class="project-body">
+                    <h4>Radio Kilimanjaro Revival FM</h4>
+                    <p class="small text-muted">Live Streaming App - Google Play Store Alpha Testing</p>
+                    <p>Radio streaming mobile app with live broadcast, program schedule, listener engagement, and push notifications. Currently in internal testing on Google Play Store.</p>
+                    <div class="tech-stack">
+                        <span>Flutter</span>
+                        <span>Agora SDK</span>
+                        <span>Firebase</span>
+                    </div>
+                    <div class="project-links mt-3">
+                        <a href="https://github.com/Patr12/revival-fm" target="_blank"><i class="fab fa-github"></i> Source Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Smart Invite System -->
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="500">
+            <div class="project-card">
+                <div class="project-badge">✨ QR + Verification</div>
+                <div class="project-img">
+                    <i class="fas fa-envelope-open-text"></i>
+                </div>
+                <div class="project-body">
+                    <h4>Smart Invite System</h4>
+                    <p>Online invitation card generator with QR code verification. Send invites via email, WhatsApp, and SMS. Event check-in using QR scanner app for verification.</p>
+                    <div class="tech-stack">
+                        <span>Django</span>
+                        <span>QR Code API</span>
+                        <span>Twilio SMS</span>
+                        <span>Flutter Scanner</span>
+                    </div>
+                    <div class="project-links mt-3">
+                        <a href="https://github.com/Patr12/invite-system" target="_blank"><i class="fab fa-github"></i> Backend</a>
+                        <a href="https://github.com/Patr12/invite-scanner" target="_blank"><i class="fab fa-github"></i> Scanner App</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- E-Safani Ticketing -->
+        <div class="col-lg-6" data-aos="fade-up" data-aos-delay="600">
+            <div class="project-card">
+                <div class="project-badge">🎫 Transportation</div>
+                <div class="project-img">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <div class="project-body">
+                    <h4>E-Safani Ticketing</h4>
+                    <p>Online bus ticketing system for purchasing and managing tickets. Features route management, seat selection, payment integration, and digital ticket generation.</p>
+                    <div class="tech-stack">
+                        <span>Django REST</span>
+                        <span>Flutter</span>
+                        <span>PostgreSQL</span>
+                    </div>
+                    <div class="project-links mt-3">
+                        <a href="https://github.com/Patr12/esafani" target="_blank"><i class="fab fa-github"></i> Backend</a>
+                        <a href="https://github.com/Patr12/esafani-mobile" target="_blank"><i class="fab fa-github"></i> Mobile App</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="container my-5">
+    <div class="contact-section" data-aos="zoom-in">
+        <h2 class="mb-4">Let's Work Together</h2>
+        <p class="text-muted mb-4">Available for freelance, full-time, and consulting opportunities.</p>
+        <div class="mb-4">
+            <a href="mailto:patricemgala094@gmail.com" class="btn btn-gradient btn-lg">
+                <i class="fas fa-envelope"></i> patricemgala094@gmail.com
+            </a>
+        </div>
+        <div class="mb-3">
+            <a href="tel:+255718486409" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-phone"></i> +255 718 486 409
+            </a>
+        </div>
+        <div>
+            <a href="https://github.com/Patr12" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/in/patrice-mgala" target="_blank" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://twitter.com/Patr12" target="_blank" class="social-icon"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p class="mt-4 small text-muted">
+            <i class="fas fa-map-marker-alt"></i> Moshi, Kilimanjaro, Tanzania
+        </p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2025 Patrice S. Mgala - Backend, Mobile & Linux Developer. Building digital solutions from Moshi, Tanzania.</p>
+        <p class="small text-muted">
+            <a href="https://github.com/Patr12" class="text-muted text-decoration-none">GitHub: Patr12</a> | 
+            <a href="https://github.com/Patr12/portfolio" class="text-muted text-decoration-none">Portfolio Repo</a>
+        </p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 800, once: true });
+    
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
